@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Auto-NCD",
+  "short_name": "Auto-NCD",
+  "version": "1.9.0",
+  "description": "Operator-assisted eKavach NCD screening automation with local Excel mapping, guarded form entry, pause and resume, and locally protected settings.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://ekavach.nhm.up.gov.in/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://drive.google.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto-NCD",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ekavach.nhm.up.gov.in/*"
+      ],
+      "js": [
+        "native-dialog-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://ekavach.nhm.up.gov.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
